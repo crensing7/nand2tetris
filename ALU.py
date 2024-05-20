@@ -18,49 +18,6 @@ def ALU(inx, iny, ctrl):
 	ff = ctrl[4] 
 	no = ctrl[5] 
 
-<<<<<<< HEAD
-	xbitTemp = ''
-	xzeroTemp = ''
-	xmid = ''
-	for bitx in inx:
-		xbitTemp += bitx
-		z = Mux(bitx, '0', zx)
-		xzeroTemp += z
-		n = Mux(z, Not(z), nx)
-		xmid += n
-
-	print(xmid)
-
-	ybitTemp = ''
-	yzeroTemp = ''
-	ymid = ''
-	for bity in iny:
-		ybitTemp += bity
-		z = Mux(bity, '0', zy)
-		yzeroTemp += z
-		n = Mux(z, Not(z), ny)
-		ymid += n
-
-	print(ymid)
-
-	f = Mux16(And16(xmid, ymid), Add16(xmid, ymid), ff)
-	print(f)
-
-	out = ''
-	noout = ''
-	for bitf in f:
-		out += bitf
-		noout += Not(bitf)
-	print(out)
-	print(noout)
-#		out += Mux(f, Not(f), no)
-#		print(out)	
-
-
-
-
-control = '000010'
-=======
 	xmid = ''
 	for bitx in inx:
 		z = Mux(bitx, '0', zx)
@@ -81,13 +38,17 @@ control = '000010'
 
 
 control = '000011'
+<<<<<<< HEAD
 >>>>>>> 03705e1 (first ALU attempt)
+=======
+>>>>>>> 540da7c (i hate git)
 x = '1010101010101010'
 y = '1111111111111111' 
 
 ALU(x, y, control) 
 
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 
 
@@ -131,3 +92,5 @@ ALU(x, y, control)
 
 =======
 >>>>>>> 03705e1 (first ALU attempt)
+=======
+>>>>>>> 540da7c (i hate git)
