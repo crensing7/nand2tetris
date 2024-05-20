@@ -1,0 +1,35 @@
+from Not import Not
+from Add16 import Add16
+from And import And
+from Mux import Mux
+
+def ALU(inx, iny, zx, nx, zy, ny, f, no):
+	zx = Mux(inx, 0, zx)	
+	print(f'zx {zx}')
+	nx = Mux(zx, Not(zx), nx)	
+	print(f'nx {nx}')
+	zy = Mux(iny, 0, zy)	
+	print(f'zy {zy}')
+	ny = Mux(zy, Not(zy), ny)	
+	print(f'ny {ny}')
+	f = Mux(And(nx, ny), Add16(nx, ny), f)
+	print(f'f {f}')
+	no = Mux(f, Not(f), no)
+	print(f'no {no}')
+
+	
+
+
+control = '111111'
+zx = control[0] 
+nx = control[1]  
+zy = control[2] 
+ny = control[3] 
+ff = control[4] 
+no = control[5] 
+
+x = '0000000000000000' 
+y = '1111111111111111' 
+
+
+ALU(x, y, zx, nx, zy, ny, ff, no)

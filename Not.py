@@ -1,4 +1,5 @@
 from Nand import Nand
 
-def Not(x):
-    return Nand(x,x)
+
+def Not(input1):
+    return Nand(input1, input1)
