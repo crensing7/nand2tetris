@@ -1,4 +1,5 @@
 from Not import Not
+<<<<<<< HEAD
 from Not16 import Not16
 <<<<<<< HEAD
 >>>>>>> 03705e1 (first ALU attempt)
@@ -9,11 +10,17 @@ from And16 import And16
 from Mux import Mux
 from Mux16 import Mux16
 from Or import Or
+=======
+from Adder import Adder
+>>>>>>> 95e790e (removed 16 bit variants and made it so all gates take infinite input length)
 from And import And
+from Mux import Mux
+from Or import Or
 
 
 def ALU(inx, iny, ctrl):
-	
+
+	## Extract control values	
 	zx = ctrl[0] 
 	nx = ctrl[1]  
 	zy = ctrl[2] 
@@ -21,28 +28,32 @@ def ALU(inx, iny, ctrl):
 	ff = ctrl[4] 
 	no = ctrl[5] 
 
+	## Zero and Negate X
 	xmid = ''
 	for bitx in inx:
 		z = Mux(bitx, '0', zx)
 		n = Mux(z, Not(z), nx)
 		xmid += n
 
+	## Zero and Negate Y
 	ymid = ''
 	for bity in iny:
 		z = Mux(bity, '0', zy)
 		n = Mux(z, Not(z), ny)
 		ymid += n
 
-	f = Mux16(And16(xmid, ymid), Add16(xmid, ymid), ff)
-	out = Mux16(f, Not16(f), no)
+	## Determine Operation and Negation
+	f = Mux(And(xmid, ymid), Adder(xmid, ymid), ff)
+	out = Mux(f, Not(f), no)
 
+	## Output checks for zero or negative 
 	zrTemp = '0'
 	for bitout in out[::-1]:
 		zrTemp = Or(bitout, zrTemp)
 	zr = Not(zrTemp)
-
 	ng = And(out[0], 1)
 
+<<<<<<< HEAD
 	print(out, zr, ng)
 
 
@@ -109,3 +120,6 @@ ALU(x, y, control)
 >>>>>>> 03705e1 (first ALU attempt)
 =======
 >>>>>>> 540da7c (i hate git)
+=======
+	return out, zr, ng
+>>>>>>> 95e790e (removed 16 bit variants and made it so all gates take infinite input length)

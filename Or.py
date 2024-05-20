@@ -2,5 +2,8 @@ from Not import Not
 from And import And
 
 
-def Or(input1, input2):
-    return Not(And(Not(input1), Not(input2)))
+def Or(in1, in2):
+	out = ''
+	for sub1, sub2 in zip(in1, in2):
+		out += Not(And(Not(sub1), Not(sub2)))
+	return out

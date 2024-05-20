@@ -2,6 +2,8 @@ from Not import Not
 from And import And
 from Or import Or
 
-
-def Mux(input1, input2, sel):
-	return str(Or(And(input1, Not(sel)), And(input2, sel)))
+def Mux(in1, in2, sel):
+    out = '' 
+    for sub1, sub2 in zip(in1, in2):
+        out += Or(And(sub1, Not(sel)), And(sub2, sel))
+    return out
