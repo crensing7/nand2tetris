@@ -1,8 +1,9 @@
 from Not import Not
-<<<<<<< HEAD
-=======
 from Not16 import Not16
+<<<<<<< HEAD
 >>>>>>> 03705e1 (first ALU attempt)
+=======
+>>>>>>> 85e66e1 (dont fucking ever use git --amend again jesus christ)
 from Add16 import Add16
 from And16 import And16
 from Mux import Mux
