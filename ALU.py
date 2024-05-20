@@ -1,4 +1,8 @@
 from Not import Not
+<<<<<<< HEAD
+=======
+from Not16 import Not16
+>>>>>>> 03705e1 (first ALU attempt)
 from Add16 import Add16
 from And16 import And16
 from Mux import Mux
@@ -14,6 +18,7 @@ def ALU(inx, iny, ctrl):
 	ff = ctrl[4] 
 	no = ctrl[5] 
 
+<<<<<<< HEAD
 	xbitTemp = ''
 	xzeroTemp = ''
 	xmid = ''
@@ -55,12 +60,35 @@ def ALU(inx, iny, ctrl):
 
 
 control = '000010'
+=======
+	xmid = ''
+	for bitx in inx:
+		z = Mux(bitx, '0', zx)
+		n = Mux(z, Not(z), nx)
+		xmid += n
+
+	ymid = ''
+	for bity in iny:
+		z = Mux(bity, '0', zy)
+		n = Mux(z, Not(z), ny)
+		ymid += n
+
+	f = Mux16(And16(xmid, ymid), Add16(xmid, ymid), ff)
+	print(f)
+
+	n = Mux16(f, Not16(f), no)
+	print(n)
+
+
+control = '000011'
+>>>>>>> 03705e1 (first ALU attempt)
 x = '1010101010101010'
 y = '1111111111111111' 
 
 ALU(x, y, control) 
 
 
+<<<<<<< HEAD
 
 
 #	xctrl = ''
@@ -101,3 +129,5 @@ ALU(x, y, control)
 
 
 
+=======
+>>>>>>> 03705e1 (first ALU attempt)
