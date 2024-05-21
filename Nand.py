@@ -1,6 +1,6 @@
-def Nand(input1, input2):
-    if int(input1) == 1:
-        if int(input2) == 1:
+def Nand(in1, in2):
+    if int(in1) == 1:
+        if int(in2) == 1:
             return '0' 
         else:
             return '1' 

@@ -4,6 +4,6 @@ from Or import Or
 
 def Mux(in1, in2, sel):
     out = '' 
-    for sub1, sub2 in zip(in1, in2):
+    for sub1, sub2 in zip(str(in1), str(in2)):
         out += Or(And(sub1, Not(sel)), And(sub2, sel))
     return out

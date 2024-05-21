@@ -5,12 +5,7 @@ d = '1111000011110000'
 i = '111'
 
 
+from x/coding/nand2tet/Nand import x/coding/nand2tet/Nand
 
 
-def reverse(x, y):
-	revx = x[::-1]	
-	revy = y[::-1]	
-	print(revx, revy)
-
-
-reverse(b, c)
+print(Nand(Nand(1, 1), 1))
