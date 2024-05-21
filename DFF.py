@@ -1,7 +1,8 @@
-mem = '0'
+dff_state = '0'
 def DFF(x):
-	y = mem
-	mem = x
+	global dff_state
+	y = dff_state
+	dff_state = x
 	return y
 
 
