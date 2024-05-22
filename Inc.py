@@ -12,9 +12,3 @@ def Inc(in1):
 		result += sub1	
 	out = result[::-1]
 	return out
-
-
-
-x = '111111111111011'
-
-print(Inc(x))

@@ -1,12 +1,12 @@
-from Nand import Nand
-from Not import Not
+from Nor import Nor
+from And import And
 
 
-def Dlatch(d, e, q0):
-	se = Nand(d, e)
-	re = Nand(se, e)
-	p = Nand(re, q0)
-	q = Nand(se, p)
+def SRgated(s, r, e, q0):
+	se = And(s, e)
+	re = And(r, e)
+	p = Nor(se, q0)
+	q = Nor(re, p)
 	return (q, p)
 
 
@@ -15,7 +15,8 @@ q0 = '1'
 
 while True:
 	sel = input()
-	d = sel[0] 
-	e = sel[1] 
-	q0 = Dlatch(d, e, q0)[0]
-	print(Dlatch(d, e, q0))	
+	s = sel[0] 
+	r = sel[1] 
+	e = sel[2] 
+	q0 = SRgated(s, r, e, q0)[0]
+	print(SRgated(s, r, e, q0))	
