@@ -1,12 +1,8 @@
-from Nand import Nand
-from And import And
+q0 = '0'
 
-
-print(Nand(And(1, 1), 1))
-print(Nand(And(0, 1), 1))
-print(Nand(And(1, 0), 1))
-print(Nand(And(1, 1), 0))
-print(Nand(And(0, 0), 1))
-print(Nand(And(1, 0), 0))
-print(Nand(And(0, 1), 0))
-print(Nand(And(0, 0), 0))
+while True:
+	sel = input()
+	s = sel[0]
+	r = sel[1]
+	q0 = SRlatch(s, r, q0)[0]
+	print(SRlatch(s, r, q0))
