@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from Not import Not
 <<<<<<< HEAD
 from Not16 import Not16
@@ -123,3 +124,48 @@ ALU(x, y, control)
 =======
 	return out, zr, ng
 >>>>>>> 95e790e (removed 16 bit variants and made it so all gates take infinite input length)
+=======
+from Not import Not
+from Adder import Adder
+from And import And
+from Mux import Mux
+from Or import Or
+
+
+def ALU(inx, iny, ctrl):
+
+	## Extract control values	
+	zx = ctrl[0] 
+	nx = ctrl[1]  
+	zy = ctrl[2] 
+	ny = ctrl[3] 
+	ff = ctrl[4] 
+	no = ctrl[5] 
+
+	## Zero and Negate X
+	xmid = ''
+	for bitx in inx:
+		z = Mux(bitx, '0', zx)
+		n = Mux(z, Not(z), nx)
+		xmid += n
+
+	## Zero and Negate Y
+	ymid = ''
+	for bity in iny:
+		z = Mux(bity, '0', zy)
+		n = Mux(z, Not(z), ny)
+		ymid += n
+
+	## Determine Operation and Negation
+	f = Mux(And(xmid, ymid), Adder(xmid, ymid), ff)
+	out = Mux(f, Not(f), no)
+
+	## Output checks for zero or negative 
+	zrTemp = '0'
+	for bitout in out[::-1]:
+		zrTemp = Or(bitout, zrTemp)
+	zr = Not(zrTemp)
+	ng = And(out[0], 1)
+
+	return out, zr, ng
+>>>>>>> dc96bc9 (changed songDL)
