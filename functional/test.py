@@ -6,3 +6,22 @@ while True:
 	r = sel[1]
 	q0 = SRlatch(s, r, q0)[0]
 	print(SRlatch(s, r, q0))
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+  
+
+
+
+
+
+
+
+
