@@ -1,19 +1,18 @@
 from DFF import DFF
-from Mux import Mux
+from Gates import Mux
 
 
 class Bit():
     def __init__(self):
         self.dff = DFF()
-        self.mux = 0 
 
     def update(self, in1, load, clock):
         in2 = self.dff.slave.state()[0] 
-        self.mux = Mux(in2, in1, load) 
-        self.dff.update(self.mux, clock) 
+        mux = Mux([in2, in1], load) 
+        self.dff.update(mux, clock) 
 
     def state(self):
-        return self.dff.state()[0]
+        return self.dff.state()
 
 
 def test():
@@ -21,8 +20,8 @@ def test():
     tick = 0
     while True:
         if tick == 0:
-            d = input('Input: ')
-            load = input('Load?: ')
+            d = int(input('Input: '))
+            load = int(input('Load?: '))
         else:
             d = bit.dff.master.state()[0]
             print(bit.state())

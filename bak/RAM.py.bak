@@ -18,17 +18,17 @@ class RAM():
         
 
 def test():
-    ram = RAM(8, 16)
+    ram = RAM(8, 4)
     tick = 0
     while True:
         choice = input('Read/Write/All/Tick? ')
         if choice == 'r':
-            address = int(input('Address: '), 2)
+            address = int(input('Address: '))
             print(ram.state(address))
         if choice == 'w':
             word = input('Word: ')
             load = input('Load?: ')
-            address = int(input('Address: '), 2)
+            address = int(input('Address: '))
             ram.update(word, load, address, 0)
         if choice == 'a':
             for i in range(ram.size):

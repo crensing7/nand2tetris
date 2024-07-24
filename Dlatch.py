@@ -1,11 +1,10 @@
-from Nand import Nand
-from Not import Not
+from Gates import Nand, Not
 
 
 class Dlatch():
     def __init__(self):
-        self.q = '0'
-        self.p = '1'
+        self.q = 0
+        self.p = 1
 
     def update(self, d, clock):
         s = Nand(d, clock) 
@@ -18,13 +17,13 @@ class Dlatch():
         self.p = Nand(r, midq)
 
     def state(self):
-        return self.q, self.p
+        return [self.q, self.p]
 
 def test():
     latch = Dlatch()
     while True:
-        d = input('Data: ')
-        clock = input('Clock: ')
+        d = int(input('Data: '))
+        clock = int(input('Clock: '))
         latch.update(d, clock)
         print(latch.state())
 

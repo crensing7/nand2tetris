@@ -1,5 +1,5 @@
+from Gates import Not
 from Dlatch import Dlatch
-from Not import Not
 
 
 class DFF():
@@ -20,7 +20,7 @@ def test():
     tick = 0
     while True:
         if tick == 0:
-            d = input('Input: ')
+            d = int(input('Input: '))
             print(dff.state()[0])
         else:
             d = dff.master.state()[0]
