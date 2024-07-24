@@ -3,7 +3,7 @@ from And import And
 from Or import Or
 
 
-def Dmux(in1, in2):
-    out1 = And(in1, Not(in2))
-    out2 = And(in1, in2)
+def Dmux(in1, sel):
+    out1 = And(in1, Not(sel))
+    out2 = And(in1, sel)
     return out1, out2

@@ -12,3 +12,12 @@ def Inc(in1):
 		result += sub1	
 	out = result[::-1]
 	return out
+
+
+def test():
+    while True:
+        word = input('Word: ')
+        print(Inc(word))
+
+if __name__ == '__main__':
+    test()
