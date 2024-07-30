@@ -17,7 +17,7 @@ class Dlatch():
         self.p = Nand(r, midq)
 
     def state(self):
-        return [self.q, self.p]
+        return self.q 
 
 def test():
     latch = Dlatch()

@@ -9,7 +9,7 @@ class DFF():
 
     def update(self, d, clock):
         self.master.update(d, Not(clock))
-        mid = self.master.state()[0]
+        mid = self.master.state()
         self.slave.update(mid, clock)
 
     def state(self):
@@ -21,9 +21,9 @@ def test():
     while True:
         if tick == 0:
             d = int(input('Input: '))
-            print(dff.state()[0])
+            print(dff.state())
         else:
-            d = dff.master.state()[0]
+            d = dff.master.state()
         dff.update(d, tick)
         
         tick = 1 - tick 

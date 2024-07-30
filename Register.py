@@ -21,10 +21,10 @@ def test():
     tick = 0
     while True:
         if tick == 0:
-            word = input('Word: ') 
-            load = input('Load?: ')
+            word = [int(_) for _ in input('Word: ')]  
+            load = int(input('Load?: '))
         else:
-            word = [reg.bits[i].dff.master.state()[0] for i in range(reg.size)]
+            word = [reg.bits[i].dff.master.state() for i in range(reg.size)]
             print(reg.state())
         reg.update(word, load, tick)
         print()

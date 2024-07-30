@@ -186,7 +186,7 @@ def ALU(a, b, ctrl):
 def test():
     a = [0, 1, 1, 1, 0, 0, 0, 0]
     b = [0, 0, 1, 0, 0, 0, 0, 0]
-    ctrl = [0, 0, 0, 0, 1, 0]
+    ctrl = [0, 0, 0, 0, 0, 0]
     print(ALU(a, b, ctrl))
 
 if __name__ == '__main__':

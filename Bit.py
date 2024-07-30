@@ -1,5 +1,5 @@
-from DFF import DFF
 from Gates import Mux
+from DFF import DFF
 
 
 class Bit():
@@ -7,7 +7,7 @@ class Bit():
         self.dff = DFF()
 
     def update(self, in1, load, clock):
-        in2 = self.dff.slave.state()[0] 
+        in2 = self.dff.slave.state() 
         mux = Mux([in2, in1], load) 
         self.dff.update(mux, clock) 
 
@@ -23,7 +23,7 @@ def test():
             d = int(input('Input: '))
             load = int(input('Load?: '))
         else:
-            d = bit.dff.master.state()[0]
+            d = bit.dff.master.state()
             print(bit.state())
         bit.update(d, load, tick)
         tick = 1 - tick

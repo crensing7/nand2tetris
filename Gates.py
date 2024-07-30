@@ -79,5 +79,34 @@ def Inc(a):
         sum1, carry = HalfAdder(i, carry)
         total.append(sum1)
     return total[::-1] 
-    
+
+
+
+
+
+
+
+
+
+def test():
+    a = 0
+    print(a, Not(a))
+    a = 1
+    print(a, Not(a))
+
+
+
+
+if __name__ == '__main__':
+    test()
+
+
+
+
+
+
+
+
+
+
 
