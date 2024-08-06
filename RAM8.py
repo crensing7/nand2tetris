@@ -5,7 +5,7 @@ from Gates import Mux8, Dmux8
 class RAM8():
     def __init__(self):
         self.size = 8
-        self.width = 4
+        self.width = 16
         self.reg8 = [Register(self.width) for _ in range(self.size)]
 
     def update(self, word, load, address, clock):

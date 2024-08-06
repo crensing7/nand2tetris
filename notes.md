@@ -83,7 +83,6 @@
             - ALU input
         - destination
             - null, M, D, MD, A, AM, AD, AMD
-           
 - Control
     - ROM loaded with program
     - Reset button pressed
@@ -94,10 +93,43 @@
     - D register
         - 16-bit value for data
     - M register
-        - 16--bit RAM register addressed by A 
-
-
-
+        - 16-bit RAM register addressed by A 
+### Instruction
+- A instruction
+    - 0[000000000000000]
+- C instruction
+    - 1[xx][acccccc][ddd][jjj]
+        - a bit controls A or M register
+        - c bits control the operation begin performed
+        - d bits
+            - Null | 000
+            - M    | 001
+            - D    | 010
+            - MD   | 011
+            - A    | 100
+            - AM   | 101
+            - AD   | 110
+            - AMD  | 111
+        - j bits
+            - Null | 000
+            - JGT  | 001
+            - JEQ  | 010
+            - JGE  | 011
+            - JLT  | 100
+            - JNE  | 101
+            - JLE  | 110
+            - JMP  | 111
+### Programming
+- Branching
+    - Controlled by jump command
+    - Labels for jumps are translated in assembler
+        - Declarations are not translated
+    - Each reference to a label is replaced with a reference to the instruction number following that label's declaration
+- Variables
+    - @temp
+        - CPU will find available memory unit and assign address to temp
+    - Reference to a symbol that has no corresponding label declaration is treated as a reference to a variable
+    - Variables are allocated to the RAM from address 16 onward
 
 
 

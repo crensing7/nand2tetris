@@ -5,7 +5,6 @@ from Gates import Mux8, Dmux8
 class RAM64():
     def __init__(self):
         self.size = 8
-        self.width = 4
         self.reg64 = [RAM8() for _ in range(self.size)]
 
     def update(self, word, load, address, clock):
@@ -15,7 +14,7 @@ class RAM64():
 
     def state(self, address):
         output = []
-        for i in range(self.width):
+        for i in range(self.reg64.width):
             signal = [self.reg64[reg].state(address[3:6])[i] for reg in range(self.size)]
             output.append(Mux8(signal, address))
         return output
