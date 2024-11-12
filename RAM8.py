@@ -26,6 +26,8 @@ class RAM8():
             line.append(self.reg8[i].state())
         return line
 
+
+# ----------------------------------------------------------------------
 def test():
     ram = RAM8()
     tick = 0
@@ -40,7 +42,13 @@ def test():
             ram.update(word, 1, address, 0)
             ram.update(word, 1, address, 1)
         if choice == 'a':
-            print(ram.full())
+            count = 0
+            for i in range(ram.size):
+                out = ram.reg8[i].state()
+                temp = [i]
+                addr = ''.join(bin(x)[2:].zfill(3) for x in temp)
+                print(f'{count} {addr} {out}')
+                count += 1
         tick = 1 - tick
 
 if __name__ == '__main__':

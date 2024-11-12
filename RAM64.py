@@ -14,12 +14,13 @@ class RAM64():
 
     def state(self, address):
         output = []
-        for i in range(self.reg64.width):
+        for i in range(16):
             signal = [self.reg64[reg].state(address[3:6])[i] for reg in range(self.size)]
             output.append(Mux8(signal, address))
         return output
 
 
+# ----------------------------------------------------------------------
 def test():
     ram = RAM64()
     tick = 0
@@ -34,8 +35,14 @@ def test():
             ram.update(word, 1, address, 0)
             ram.update(word, 1, address, 1)
         if choice == 'a':
+            count = 0
             for i in range(ram.size):
-                print(ram.reg64[i].full())
+                for j in range(ram.size):
+                    out = ram.reg64[i].reg8[j].state()
+                    temp = [i, j]
+                    addr = ''.join(bin(x)[2:].zfill(3) for x in temp)
+                    print(f'{count} {addr} {out}')
+                    count += 1
         tick = 1 - tick
 
 if __name__ == '__main__':

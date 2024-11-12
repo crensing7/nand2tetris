@@ -65,7 +65,7 @@
     - Immediate
         - Add 73, R1
 
-## Hack
+# Hack
 - Data Memory (RAM)
 - Instruction Memory (ROM)
 - Central Processing Unit (CPU)
@@ -94,7 +94,7 @@
         - 16-bit value for data
     - M register
         - 16-bit RAM register addressed by A 
-### Instruction
+## Instruction
 - A instruction
     - 0[000000000000000]
 - C instruction
@@ -119,7 +119,7 @@
             - JNE  | 101
             - JLE  | 110
             - JMP  | 111
-### Programming
+## Programming
 - Branching
     - Controlled by jump command
     - Labels for jumps are translated in assembler
@@ -130,6 +130,88 @@
         - CPU will find available memory unit and assign address to temp
     - Reference to a symbol that has no corresponding label declaration is treated as a reference to a variable
     - Variables are allocated to the RAM from address 16 onward
+
+# Central Processing Unit
+- 16-bits
+- Executes the current instruction
+    - Takes program written in some level languauge and transforms it into reality
+- Determines which instruction is to be executed next
+## Interface
+- CPU connected to instruction memory and data memory
+- INPUT
+    - (16) [inM]         Data Value
+    - (16) [instruction] Instruction
+    - (01) [reset]       Reset Bit
+- OUTPUT
+    - (16) [outM]        Data Value
+    - (01) [writeM]      Write?
+    - (15) [addressM]    Memory Address
+    - (15) [pc]          Next instruction
+## Architecture
+- Instruction Handling
+    - A
+        - Decode
+            - Op-Code
+            - 15-bit Value
+        - Stores the value in A register
+    - C
+        - Decode
+            - Op-Code
+            - ALU Control bits
+            - Destination Load bits
+            - Jump bits
+- ALU
+    - Inputs
+        - D-register
+        - A-register/M-register
+        - Control bits
+    - Outputs
+        - Destination bits
+            - D, A, M register 
+        - Control
+            - Negative
+            - Zero
+- Control
+    - Program Counter
+        - Emits the address of the next instruction
+        - Can be reset to 0 to restart the program
+- Operation
+    - If instruction contains D and A
+        - Read from D, A register
+    - If instruction is @x
+        - x is stored in the A register
+        - Value emitted by addressM
+    - If instruction contains M on RIGHT
+        - Value is read from inM
+    - If instruction contains M on LEFT
+        - ALU output emitted by outM
+        - writeM bit is asserted
+    - If jump, PC set to A-register
+        - Else increment PC 
+- Memory
+    - Address [0 - 16383]
+        - 16K RAM
+        - Data Memory
+    - Address [16384 - 24575]
+        - 8K RAM
+        - Screen Memory
+    - Address [24576]
+        - Register
+        - Keyboard Memory
+- ROM
+    - Takes address returns instruction
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

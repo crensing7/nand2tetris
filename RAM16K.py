@@ -5,7 +5,6 @@ from Gates import Mux4, Dmux4
 class RAM16K():
     def __init__(self):
         self.size = 4
-        self.width = 4
         self.reg16K = [RAM4K() for _ in range(self.size)]
 
     def update(self, word, load, address, clock):
@@ -15,12 +14,13 @@ class RAM16K():
 
     def state(self, address):
         output = []
-        for i in range(self.width):
+        for i in range(16):
             signal = [self.reg16K[reg].state(address[2:14])[i] for reg in range(self.size)]
             output.append(Mux4(signal, address))
         return output
 
 
+# ----------------------------------------------------------------------
 def test():
     ram = RAM16K()
     tick = 0
@@ -35,14 +35,17 @@ def test():
             ram.update(word, 1, address, 0)
             ram.update(word, 1, address, 1)
         if choice == 'a':
+            count = 0
             for i in range(ram.size):
                 for j in range(8):
                     for k in range(8):
                         for l in range(8):
-                            out = ram.reg16K[i].reg4K[j].reg512[k].reg64[l].full()
-                            temp = [i, j, k, l]
-                            addr = ''.join(bin(x)[2:].zfill(3) for x in temp)[1:]
-                            print(f'{addr} {out}')
+                            for n in range(8):
+                                out = ram.reg16K[i].reg4K[j].reg512[k].reg64[l].reg8[n].state()
+                                temp = [i, j, k, l, n]
+                                addr = ''.join(bin(x)[2:].zfill(3) for x in temp)
+                                print(f'{count} {addr} {out}')
+                                count += 1
         tick = 1 - tick
 
 if __name__ == '__main__':

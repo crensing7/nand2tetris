@@ -16,6 +16,7 @@ class Register():
         return [self.bits[i].state() for i in range(self.size)]
 
 
+# ----------------------------------------------------------------------  
 def test():
     reg = Register(4)
     tick = 0
