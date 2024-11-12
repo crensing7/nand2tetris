@@ -3,8 +3,8 @@ from Gates import Inc
 
 
 class Counter():
-    def __init__(self, width):
-        self.ct = Register(width)
+    def __init__(self):
+        self.ct = Register()
     
     def inc(self, clock):
         self.ct.update(Inc(self.ct.state()), 1, clock)
@@ -21,8 +21,7 @@ class Counter():
 
 
 def test():
-    width = int(input('Width?: '))
-    counter = Counter(width)
+    counter = Counter()
     tick = 0
     while True:
         if tick == 0:
@@ -37,7 +36,7 @@ def test():
         if tick == 1:
             counter.inc(1)
             counter.reset(1)
-            counter.set([0] * width, 1)
+            counter.set([0] * 16, 1)
             print(counter.state())
         tick = 1 - tick
 

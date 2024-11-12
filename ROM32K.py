@@ -1,6 +1,6 @@
 from RAM4K import RAM4K
 from Gates import Mux8, Dmux8
-
+from Counter import Counter
 
 class ROM32K():
     def __init__(self):
@@ -18,6 +18,19 @@ class ROM32K():
             signal = [self.reg32K[reg].state(address[3:15])[i] for reg in range(self.size)]
             output.append(Mux8(signal, address))
         return output
+
+    def load(self, program):
+        address = Counter()
+        binary = []
+        with open(program) as f:
+            for line in f:
+                raw = line.strip()
+                binary = [int(_) for _ in raw]
+                self.update(binary, 1, address.state(), 0) 
+                self.update(binary, 1, address.state(), 1) 
+        
+
+
 
 
 # ----------------------------------------------------------------------
@@ -48,10 +61,13 @@ def test():
                                 count += 1
         tick = 1 - tick
 
-if __name__ == '__main__':
-    test()
-            
 
+if __name__ == '__main__':
+    rom = ROM32K()
+    program = './program.txt'
+    rom.load(program)
+    address = [int(_) for _ in input('Address: ')]
+    rom.state(address)
 
 
 

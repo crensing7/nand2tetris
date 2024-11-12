@@ -2,8 +2,8 @@ from Bit import Bit
 
 
 class Register():
-    def __init__(self, size):
-        self.size = size
+    def __init__(self):
+        self.size = 16
         self.bits = [Bit() for _ in range(self.size)]
 
     def update(self, word, load, clock):
@@ -18,7 +18,7 @@ class Register():
 
 # ----------------------------------------------------------------------  
 def test():
-    reg = Register(4)
+    reg = Register()
     tick = 0
     while True:
         if tick == 0:

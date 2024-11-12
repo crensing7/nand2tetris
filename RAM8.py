@@ -1,12 +1,13 @@
 from Register import Register
 from Gates import Mux8, Dmux8
+from Counter import Counter
 
 
 class RAM8():
     def __init__(self):
         self.size = 8
         self.width = 16
-        self.reg8 = [Register(self.width) for _ in range(self.size)]
+        self.reg8 = [Register() for _ in range(self.size)]
 
     def update(self, word, load, address, clock):
         signal = Dmux8(load, address)
@@ -25,6 +26,27 @@ class RAM8():
         for i in range(self.size):
             line.append(self.reg8[i].state())
         return line
+
+
+    def load(self, program):
+        address = Counter()
+        binary = []
+        with open(program) as f:
+            for line in f:
+                code = [int(_) for _ in line.strip()]
+                self.update(code, 1, address.state()[-3:], 0)    
+                self.update(code, 1, address.state()[-3:], 1)    
+                address.inc(0)
+                address.inc(1)
+
+
+
+        
+
+
+        
+                
+
 
 
 # ----------------------------------------------------------------------
@@ -52,8 +74,8 @@ def test():
         tick = 1 - tick
 
 if __name__ == '__main__':
-    test()
-
-
-
-
+    ram = RAM8()
+    counter = Counter()
+    program = './program.txt'
+    ram.load(program)
+    print(ram.full())

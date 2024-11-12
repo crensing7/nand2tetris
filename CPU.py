@@ -1,19 +1,31 @@
 from Register import Register
 from Counter import Counter
+from ROM32K import ROM32K
 
-path = 'program.txt'
 
-with open(path) as f:
-    program = f.read()
 
-print(program)
+
+
+
+
+
+
+
+
 
 class CPU():
     def __init__(self):
-        aReg = Register()
-        dReg = Register()  
-        counter = Counter() 
+        self.aReg = Register()
+        self.dReg = Register()  
+        self.counter = Counter() 
+
+    def fetch(self, clock):
+        
+
 
     
-CPU = CPU()    
-print(CPU.aReg.state())
+cpu = CPU()    
+print(cpu.aReg.state())
+print(cpu.dReg.state())
+print(cpu.counter.state())
+
