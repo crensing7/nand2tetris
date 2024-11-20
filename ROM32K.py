@@ -20,15 +20,15 @@ class ROM32K():
         return output
 
     def load(self, program):
-        address = Counter()
         binary = []
         with open(program) as f:
-            for line in f:
-                raw = line.strip()
-                binary = [int(_) for _ in raw]
-                self.update(binary, 1, address.state(), 0) 
-                self.update(binary, 1, address.state(), 1) 
+           data = f.readlines()
+        for line in data:
+            binary += [[int(_) for _ in line.strip()]]
+        return binary
         
+
+
 
 
 
@@ -63,11 +63,20 @@ def test():
 
 
 if __name__ == '__main__':
-    rom = ROM32K()
-    program = './program.txt'
-    rom.load(program)
-    address = [int(_) for _ in input('Address: ')]
-    rom.state(address)
+    test()
+##    rom = ROM32K()
+##    address = [int(_) for _ in input('Address: ')]
+##    program = './program.txt'
+##    code = rom.load(program)
+##    print(code)
+##    print()
+##    print(address)
+##    rom.update(code[0], 1, address, 0)
+##    rom.update(code[0], 1, address, 1)
+##    print(rom.state(address))
+
+    
+   
 
 
 
