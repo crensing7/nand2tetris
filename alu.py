@@ -40,7 +40,7 @@ def alu(a, b, ctrl):
         zr = bit | zr
     ng = n[0] and 1
 
-    return n + [1 - zr] + [ng]
+    return n, [1 - zr], [ng]
 
 
 if __name__ == '__main__':
