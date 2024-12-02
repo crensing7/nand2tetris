@@ -1,5 +1,6 @@
 class memory:
     def __init__(self, size):
+        self.size = size
         self.selected = 0
         self.array = [[0 for _ in range(16)] for i in range(size)]
 
@@ -9,24 +10,31 @@ class memory:
     def update(self, word):
         self.array[self.selected] = word
 
-    def select(self, address):
+    def addr(self, address):
         self.selected = address
 
     def next(self):
-        self.selected += 1
+        self.selected = (self.selected + 1) % self.size
         
     def full(self):
         for i in self.array:
             print(i)
 
+    def load(self):
+        with open('program.txt') as f:
+            code = [[int(i) for i in line.strip()] for line in f.readlines()]
+        for instruction in code:
+            self.update(instruction)
+            self.next()
+        self.addr(0)
+
+
+if __name__ == '__main__':
+    mem = memory(16)
 
 
 
 
-mem = memory(8)
-word = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-word2 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-word3 = [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
-print(mem.selected)
-mem.next()
+
+

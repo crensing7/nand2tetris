@@ -39,18 +39,16 @@ def alu(a, b, ctrl):
     for bit in n[::-1]:
         zr = bit | zr
     ng = n[0] and 1
-    n += [zr, ng]
 
-    return n
-
+    return n + [1 - zr] + [ng]
 
 
+if __name__ == '__main__':
+    a = [1, 1, 1, 1]
+    b = [0, 0, 0, 0]
+    ctrl = [0, 0, 0, 0, 1, 0]
 
-a = [0, 0, 0, 0]
-b = [0, 0, 0, 0]
-ctrl = [0, 0, 0, 0, 1, 0]
-
-print(alu(a, b, ctrl))
+    print(alu(a, b, ctrl))
 
 
 
