@@ -17,8 +17,8 @@ class memory:
         self.selected = (self.selected + 1) % self.size
         
     def full(self):
-        for i in self.array:
-            print(i)
+        for index, register in enumerate(self.array):
+            print(f'{index}: {register}')
 
     def load(self):
         with open('program.txt') as f:
