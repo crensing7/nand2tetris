@@ -14,6 +14,7 @@ class cpu:
        
     def reset(self): 
         self.rom.load()
+        self.pc = 0
 
 
     def fetch(self):
@@ -41,6 +42,7 @@ class cpu:
         if switch == 0:
             a = self.aReg.state()
         else:
+            self.ram.addr(b2d(self.aReg.state()))
             a = self.ram.state()
         d = self.dReg.state()
         out, zr, ng = alu(d, a, control)
@@ -66,7 +68,6 @@ class cpu:
             self.pc = b2d(self.aReg.state())
 
 
-        
     def execute(self, instruction, mode):
         if mode == 0:
             self.aInst(instruction)
@@ -74,12 +75,11 @@ class cpu:
             self.cInst(instruction)
             
    
- 
 cpu = cpu(16, 8)      
 cpu.reset()
 while True:
     print('-' * 80)
-    print(f'PC: {cpu.pc + 1}')
+    print(f'PC: {cpu.pc}')
     instruction, mode = cpu.fetch()
     cpu.execute(instruction, mode)
     print('A Register')
@@ -96,10 +96,6 @@ while True:
 
 
 
-
-## areg not maintaining state
-## better debug, print inst for each a and c
-## implement jump, fuck
 
 
 

@@ -1,3 +1,5 @@
+import sys
+
 class memory:
     def __init__(self, size):
         self.size = size
@@ -21,8 +23,8 @@ class memory:
             print(f'{index}: {register}')
 
     def load(self):
-        with open('program.txt') as f:
-            code = [[int(i) for i in line.strip()] for line in f.readlines()]
+        with open(f'{sys.argv[1]}') as f:
+            code = [[int(i) for i in line.strip()[:16]] for line in f.readlines()]
         for instruction in code:
             self.update(instruction)
             self.next()
@@ -31,6 +33,9 @@ class memory:
 
 if __name__ == '__main__':
     mem = memory(16)
+    mem.load()
+    print()
+    mem.full()
 
 
 
