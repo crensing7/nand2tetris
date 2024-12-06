@@ -1,4 +1,7 @@
-@2
-d=a
-@7
-m=d
+(test)
+    @r15
+    m=1
+    @test
+    @variable
+    @variable2
+    @variable

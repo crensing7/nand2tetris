@@ -20,7 +20,7 @@ class memory:
         
     def full(self):
         for index, register in enumerate(self.array):
-            print(f'{index}: {register}')
+            print(f'{index:02d}: {register}')
 
     def load(self):
         with open(f'{sys.argv[1]}') as f:

@@ -1,17 +1,19 @@
 destination = {
+    '0': 0b000,
     'd': 0b010,
     'a': 0b100, 
     'm': 0b001
 }
 
 location = {
-    'gt': 0b001, 
-    'eq': 0b010, 
-    'ge': 0b011, 
-    'lt': 0b100, 
-    'ne': 0b101, 
-    'le': 0b110, 
-    'mp': 0b111
+    'null': 0b000,
+    'jgt': 0b001, 
+    'jeq': 0b010, 
+    'jge': 0b011, 
+    'jlt': 0b100, 
+    'jne': 0b101, 
+    'jle': 0b110, 
+    'jmp': 0b111
 }
 
 computation = {
@@ -44,32 +46,58 @@ computation = {
     'd|m': 0b010101,
 }
 
+symbols = {
+    'r0': 0b0000000000000000, 
+    'r1': 0b0000000000000001, 
+    'r2': 0b0000000000000010, 
+    'r3': 0b0000000000000011, 
+    'r4': 0b0000000000000100, 
+    'r5': 0b0000000000000101, 
+    'r6': 0b0000000000000110, 
+    'r7': 0b0000000000000111, 
+    'r8': 0b0000000000001000, 
+    'r9': 0b0000000000001001, 
+    'r10': 0b0000000000001010, 
+    'r11': 0b0000000000001011, 
+    'r12': 0b0000000000001100, 
+    'r13': 0b0000000000001101, 
+    'r14': 0b0000000000001110, 
+    'r15': 0b0000000000001111, 
+    'screen': 0b0100000000000000,
+    'kbd': 0b0110000000000000,
+    'sp': 0b0000000000000000, 
+    'lcl': 0b0000000000000001, 
+    'arg': 0b0000000000000010, 
+    'this': 0b0000000000000011, 
+    'that': 0b0000000000000100
+}
+
+
+def transSym(word):
+    return format(symbols[word.lower()], '016b')
+    
 
 def transDest(word):
     out = 0b000 
     for letter in word:
-        temp = destination[letter]
+        temp = destination[letter.lower()]
         out |= temp
     return format(out, '03b')
 
 
 def transJump(word):
-    return format(location[word[1:]], '03b')
+    return format(location[word.lower()], '03b')
 
 
 def transComp(word):
-    return format(computation[word], '06b')
+    return format(computation[word.lower()], '06b')
 
 
 
 
 
 if __name__ == '__main__':
-    dest = 'd'
-    comp = 'a-1'
-    jump = 'jlt'
-    
-    print(transDest(dest))
-    print(transComp(dest))
-    print(transJump(jump))
+    test = 'this'
+    if test in symbols.keys():
+        print('yes')
 

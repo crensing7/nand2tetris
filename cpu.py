@@ -75,7 +75,7 @@ class cpu:
             self.cInst(instruction)
             
    
-cpu = cpu(16, 8)      
+cpu = cpu(32, 32)      
 cpu.reset()
 while True:
     print('-' * 80)
