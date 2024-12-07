@@ -1,7 +1,30 @@
-(test)
-    @r15
-    m=1
-    @test
-    @variable
-    @variable2
-    @variable
+@17
+d=a
+@1
+m=d
+@4
+d=a
+@0
+m=d
+
+@r0
+d=m
+@r1
+d=d-m
+@output_ram0
+d;jgt
+
+@r1
+d=m
+@r2
+m=d
+@end
+0;jmp
+(output_ram0)
+@r0
+d=m
+@r2
+m=d
+(end)
+@end
+0;jmp

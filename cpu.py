@@ -81,6 +81,7 @@ while True:
     print('-' * 80)
     print(f'PC: {cpu.pc}')
     instruction, mode = cpu.fetch()
+    print(instruction)
     cpu.execute(instruction, mode)
     print('A Register')
     print(cpu.aReg.state())
