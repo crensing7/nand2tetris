@@ -10,8 +10,8 @@ class cpu:
         self.pc   = 0 
         self.rom  = memory(rom)
         self.ram  = memory(ram)
-        
-       
+      
+
     def reset(self): 
         self.rom.load()
         self.pc = 0
@@ -46,7 +46,7 @@ class cpu:
             a = self.ram.state()
         d = self.dReg.state()
         out, zr, ng = alu(d, a, control)
-        print(f'Computation: {out}, {ng}, {zr}, {1 - (ng & zr)}')
+        print(f'Computation: {out}, {ng}, {zr}, {1 - (ng | zr)}')
 
         ## Dest
         if dest[0]:
@@ -56,6 +56,7 @@ class cpu:
         if dest[2]: 
             self.ram.update(out)
 
+
         ## Jump
         condition = 0
         if jump[0]:
@@ -63,7 +64,7 @@ class cpu:
         if jump[1]:
             condition |= zr
         if jump[2]:
-            condition |= 1 - (ng & zr)
+            condition |= 1 - (ng | zr)
         if condition > 0:
             self.pc = b2d(self.aReg.state())
 
@@ -75,25 +76,26 @@ class cpu:
             self.cInst(instruction)
             
    
-cpu = cpu(32, 32)      
-cpu.reset()
-while True:
-    print('-' * 80)
-    print(f'PC: {cpu.pc}')
-    instruction, mode = cpu.fetch()
-    print(instruction)
-    cpu.execute(instruction, mode)
-    print('A Register')
-    print(cpu.aReg.state())
-    print('D Register')
-    print(cpu.dReg.state())
-    print('ROM Select')
-    print(cpu.rom.selected)
-    print('RAM Select')
-    print(cpu.ram.selected)
-    print('RAM')
-    cpu.ram.full()
-    next = input('Continue? ')
+if __name__ == '__main__':
+    cpu = cpu(32, 24577)      
+    cpu.reset()
+    while True:
+        print('-' * 80)
+        print(f'PC: {cpu.pc}')
+        instruction, mode = cpu.fetch()
+        print(instruction)
+        cpu.execute(instruction, mode)
+        print('A Register')
+        print(cpu.aReg.state())
+        print('D Register')
+        print(cpu.dReg.state())
+        print('ROM Select')
+        print(cpu.rom.selected)
+        print('RAM Select')
+        print(cpu.ram.selected)
+        print('RAM')
+        print(cpu.ram.screen())
+        check = input('Continue?')
 
 
 

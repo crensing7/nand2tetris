@@ -20,8 +20,6 @@ for index, instruction in enumerate(code):
         labels[instruction[1:-1]] = d2b(index + count)
         code.pop(index)
         count += 1
-print(labels)
-
 
 for instruction in code:
     ## A instruction
@@ -62,24 +60,7 @@ for instruction in code:
 
 
 
-
 with open (f'{sys.argv[2]}', 'w') as oFile:
     for line in output:
         oFile.writelines(line)
         oFile.writelines('\n')
- 
-
-  
-
-
-
-
-## write separate functions
-## open file to output should be one line
-## needs to have two passes, one to initilialize the variables
-##  and one for the rest of the code
-
-
-
-
-
