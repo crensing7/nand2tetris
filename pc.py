@@ -1,4 +1,4 @@
-import curses
+import pygame
 from cpu import cpu
 
 
@@ -12,8 +12,6 @@ def pc():
             print('No more instructions!')
             break
 
-
-pc()
 
 
 
