@@ -9,17 +9,27 @@ output = []
 count = 0
 
 with open(f'{sys.argv[1]}') as iFile:
-    code = [line.strip() for line in iFile.readlines()]
+    raw = [line.strip() for line in iFile.readlines()]
 
 
-for index, instruction in enumerate(code):
-    output = [] 
-    if not instruction:
-        code.pop(index)
-    if '(' in instruction:
-        labels[instruction[1:-1]] = d2b(index + count)
-        code.pop(index)
+formatted = []
+for index, instruction in enumerate(raw):
+    if instruction and instruction[0] != '/':
+        formatted += [instruction.lower()] 
+
+code = []
+for index, instruction in enumerate(formatted):
+    if instruction[0] == '(':
+        labels[instruction[1:-1]] = d2b(index - count)
         count += 1
+    else:
+        code += [instruction]
+
+for index, line in enumerate(code):
+    print(f'{index}: {line}')
+print(labels)
+
+
 
 for instruction in code:
     ## A instruction

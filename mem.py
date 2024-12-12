@@ -38,7 +38,7 @@ class ram:
         self.size = size
         self.selected = 0
         self.array = [[0 for _ in range(16)] for i in range(size)]
-        self.cache = [[' ' * 16 for _ in range(32)] for i in range(256)] 
+        self.cache = [['0' * 16 for _ in range(32)] for i in range(256)] 
 
     def state(self):
         return self.array[self.selected]
@@ -49,7 +49,7 @@ class ram:
             offset = self.selected - 16384 
             row = offset // 32
             start = 16384 + (row * 32)
-            data = [''.join('█' if bit else ' ' for bit in line) for line in self.array[start:start + 32]]
+            data = [''.join('1' if bit else '0' for bit in line) for line in self.array[start:start + 32]]
             self.cache[row] = data 
 
     def addr(self, address):
@@ -59,14 +59,13 @@ class ram:
         self.selected = (self.selected + 1) % self.size
         
     def full(self):
-        for index, register in enumerate(self.array):
-            print(f'{index:02d}: {register}')
+        for register in self.array:
+            print(register)
 
 
 if __name__ == '__main__':
     mem = ram(24577)
     print(mem.cache)
-
 
 
 

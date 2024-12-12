@@ -5,6 +5,7 @@ from conv import b2d
 
 class cpu:
     def __init__(self, romSize, ramSize):
+        self.romSize = romSize
         self.dReg = rom(1)
         self.aReg = rom(1)
         self.pc   = 0 
@@ -18,15 +19,16 @@ class cpu:
 
 
     def fetch(self):
+        print(self.pc)
         self.rom.addr(self.pc) 
         instruction = self.rom.state()
         mode = instruction[0]
-        self.pc += 1
+        self.pc = (self.pc + 1) % self.romSize
         return instruction, mode
 
 
     def aInst(self, instruction):
-##        print(f'A Instruction: {instruction}')
+        print(f'A Instruction: {instruction}')
         self.aReg.update([0] + instruction[1:])
         self.rom.addr(b2d(instruction[1:]))
         self.ram.addr(b2d(instruction[1:]))
@@ -37,13 +39,13 @@ class cpu:
         control = instruction[4:10]
         dest    = instruction[10:13]
         jump    = instruction[13:16]
-##        print(f'C Instruction: {switch}, {control}, {dest}, {jump}')
+        print(f'C Instruction: {switch}, {control}, {dest}, {jump}')
         a = []
         if switch == 0:
             a = self.aReg.state()
         else:
-            self.ram.addr(b2d(self.aReg.state()))
             a = self.ram.state()
+        self.ram.addr(b2d(self.aReg.state()))
         d = self.dReg.state()
         out, zr, ng = alu(d, a, control)
 ##        print(f'Computation: {out}, {ng}, {zr}, {1 - (ng | zr)}')
@@ -104,8 +106,8 @@ if __name__ == '__main__':
         print('RAM Select')
         print(cpu.ram.selected)
         print('RAM')
-##        cpu.ram.full()
-        print(cpu.ram.cache)
+        cpu.ram.full()
+        print(cpu.ram.cache[:2])
         check = input('Continue?')
 
 
