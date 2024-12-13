@@ -26,10 +26,10 @@ class rom:
         self.selected = address
 
     def next(self):
-        self.selected = (self.selected + 1) % self.size
+        self.selected += 1 
 
     def full(self):
-        for index, register in enumerate(self.array):
+        for index, register in enumerate(self.array[:150]):
             print(f'{index:02d}: {register}')
 
 
@@ -56,17 +56,18 @@ class ram:
         self.selected = address
 
     def next(self):
-        self.selected = (self.selected + 1) % self.size
+        self.selected += 1 
         
     def full(self):
-        for register in self.array:
+        for register in self.array[:30]:
             print(register)
 
 
 if __name__ == '__main__':
-    mem = ram(24577)
-    print(mem.cache)
-
+    mem = rom(32768)
+    mem.load()
+    mem.full()
+    print
 
 
 

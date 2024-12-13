@@ -2,7 +2,7 @@ import pygame
 from cpu import cpu
 
 
-processor = cpu(1000, 24577)
+processor = cpu(32768, 24577)
 processor.reset()
 
 pixelSize = 2

@@ -39,7 +39,7 @@ class cpu:
         control = instruction[4:10]
         dest    = instruction[10:13]
         jump    = instruction[13:16]
-        print(f'C Instruction: {switch}, {control}, {dest}, {jump}')
+        print(f'C Instruction: {instruction[:3]}, {[switch]}, {control}, {dest}, {jump}')
         a = []
         if switch == 0:
             a = self.aReg.state()
@@ -91,11 +91,11 @@ class cpu:
 ##         check = input('Continue?')
 
 if __name__ == '__main__':
-    cpu = cpu(100, 24577)      
+    cpu = cpu(32768, 24577)      
     cpu.reset()
     while True:
         print('-' * 80)
-        print(f'PC: {cpu.pc}')
+        print(f'PC: {cpu.pc + 1}')
         cpu.cycle()
         print('A Register')
         print(cpu.aReg.state())
@@ -107,7 +107,7 @@ if __name__ == '__main__':
         print(cpu.ram.selected)
         print('RAM')
         cpu.ram.full()
-        print(cpu.ram.cache[:2])
+##        print(cpu.ram.cache[:2])
         check = input('Continue?')
 
 
